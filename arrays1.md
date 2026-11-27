@@ -28,13 +28,145 @@ static void printArray(int[] arr) {
 }
 ```
 
-Usage:
+
+# Array Basics in Java – Simple Notes
+
+## 1. Array Basics
+
+- Declaration: Creating an array variable.
+  java
+  ```java
+  int[] arr;
+  ```
+- Initialization: Assigning values to an array.
+  java
+  ```java
+  int[] arr = {1, 2, 3, 4, 5};
+  ```
+- Indexing: Accessing array elements using index numbers. Index starts from `0`.
+  java
+  ```java
+  System.out.println(arr[0]); // 1
+  ```
+- Length: Finding the number of elements.
+  java
+  ```java
+  arr.length
+  ```
+- Traversal: Accessing all elements using a loop.
+  java
+  ```java
+  for(int i=0; i<arr.length; i++) {
+      System.out.println(arr[i]);
+  }
+  ```
+
+## 2. Important Array Programs
+
+### 1. Print all array elements
+
+java
 
 ```java
-printArray(myArray);
+int[] arr = {1,2,3,4,5};
+
+for(int i=0; i<arr.length; i++) {
+    System.out.println(arr[i]);
+}
 ```
 
----
+### 2. Find Sum and Average
+
+java
+
+```java
+int sum = 0;
+
+for(int i=0; i<arr.length; i++) {
+    sum = sum + arr[i];
+}
+
+double avg = (double)sum / arr.length;
+
+System.out.println("Sum: " + sum);
+System.out.println("Average: " + avg);
+```
+
+### 3. Find Maximum and Minimum
+
+java
+
+```java
+int max = arr[0];
+int min = arr[0];
+
+for(int i=1; i<arr.length; i++) {
+    if(arr[i] > max)
+        max = arr[i];
+
+    if(arr[i] < min)
+        min = arr[i];
+}
+
+System.out.println("Maximum: " + max);
+System.out.println("Minimum: " + min);
+```
+
+### 4. Count Even and Odd Elements
+
+java
+
+```java
+int even = 0, odd = 0;
+
+for(int i=0; i<arr.length; i++) {
+    if(arr[i] % 2 == 0)
+        even++;
+    else
+        odd++;
+}
+
+System.out.println("Even: " + even);
+System.out.println("Odd: " + odd);
+```
+
+### 5. Reverse an Array
+
+Your code uses the two-pointer method to reverse an array.
+
+java
+
+```java
+int[] arr = {1,2,3,4,5};
+
+int start = 0;
+int end = arr.length - 1;
+
+while(start < end) {
+    int temp = arr[start];
+    arr[start] = arr[end];
+    arr[end] = temp;
+
+    start++;
+    end--;
+}
+
+for(int i=0; i<arr.length; i++) {
+    System.out.println(arr[i]);
+}
+```
+
+Output:
+
+text
+
+```text
+5
+4
+3
+2
+1
+
 
 ## 3️⃣ Method to **update an element**
 
