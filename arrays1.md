@@ -168,71 +168,183 @@ text
 1
 
 
-## 3️⃣ Method to **update an element**
+# 1. Insertion (Adding a number)
+
+Meaning: Insertion means adding a new number into an array at a particular position.
+
+Suppose we have:
+
+java
 
 ```java
-static void updateElement(int[] arr, int index, int value) {
-    arr[index] = value;
+int[] arr = {10, 20, 30, 40, 50};
+```
+
+Now we want to insert `25` between `20` and `30`.
+
+Step 1: Before insertion
+
+10
+
+20
+
+30
+
+40
+
+50
+
+Step 2: Move 50, 40 and 30 one position to the right.
+
+Why? Because we need an empty place for 25.
+
+Step 3: Put 25 in index 2.
+
+10
+
+20
+
+25
+
+30
+
+40
+
+50
+
+Java code:
+
+java
+
+```java
+int[] arr = new int[6];
+
+arr[0] = 10;
+arr[1] = 20;
+arr[2] = 30;
+arr[3] = 40;
+arr[4] = 50;
+
+int position = 2;
+int value = 25;
+
+for (int i = 4; i >= position; i--) {
+    arr[i + 1] = arr[i];
+}
+
+arr[position] = value;
+```
+
+Remember: Insertion = Shift right + Add new value.
+
+# 2. Deletion (Removing a number)
+
+Meaning: Deletion means removing a number from an array.
+
+Suppose we have:
+
+java
+
+```java
+int[] arr = {10, 20, 30, 40, 50};
+```
+
+We want to delete `30`.
+
+Step 1: Before deletion
+
+10
+
+20
+
+30
+
+40
+
+50
+
+Step 2: Remove 30 and move the remaining numbers to the left.
+
+- 40 moves into 30's position.
+- 50 moves into 40's position.
+
+Step 3: Result
+
+10
+
+20
+
+40
+
+50
+
+Java code:
+
+java
+
+```java
+int[] arr = {10, 20, 30, 40, 50};
+
+int size = 5;
+int position = 2;
+
+for (int i = position; i < size - 1; i++) {
+    arr[i] = arr[i + 1];
+}
+
+size--;
+```
+
+Remember: Deletion = Remove value + Shift left.
+
+Note: The actual array still has 5 spaces, but we consider only 4 elements after deletion.
+
+# 3. Updating (Changing a number)
+
+Meaning: Updating means changing an old value into a new value.
+
+Suppose:
+
+java
+
+```java
+int[] arr = {10, 20, 30, 40, 50};
+```
+
+```java
+int[] arr = {10, 20, 30, 40, 50};
+
+arr[2] = 100;
+```
+
+That's it\! No loop and no shifting are required.
+
+Remember: Updating = Replace old value with new value.
+
+# 4. Copying (Making a duplicate array)
+
+Meaning: Copying means taking all the values from one array and putting them into another array.
+
+
+
+```java
+int[] arr1 = {10, 20, 30, 40, 50};
+
+int[] arr2 = new int[arr1.length];
+
+for (int i = 0; i < arr1.length; i++) {
+    arr2[i] = arr1[i];
 }
 ```
 
-Usage:
 
-```java
-updateElement(myArray, 1, 99);
-printArray(myArray);
-```
 
----
+One simple trick to remember:
 
-## 4️⃣ Method to **insert an element** (new array)
-
-⚠️ Arrays are fixed size → we create a **new array**
-
-```java
-static int[] insertElement(int[] arr, int value) {
-    int[] newArr = new int[arr.length + 1];
-
-    for (int i = 0; i < arr.length; i++) {
-        newArr[i] = arr[i];
-    }
-
-    newArr[arr.length] = value;
-    return newArr;
-}
-```
-
-Usage:
-
-```java
-myArray = insertElement(myArray, 50);
-```
-
----
-
-## 5️⃣ Method to **delete an element**
-
-```java
-static int[] deleteElement(int[] arr, int index) {
-    int[] newArr = new int[arr.length - 1];
-    int j = 0;
-
-    for (int i = 0; i < arr.length; i++) {
-        if (i != index) {
-            newArr[j++] = arr[i];
-        }
-    }
-    return newArr;
-}
-```
-
-Usage:
-
-```java
-myArray = deleteElement(myArray, 2);
-```
-
----
+- Insertion → Shift right.
+- Deletion → Shift left.
+- Updating → Replace.
+- Copying → Duplicate.
 
 ## 6️⃣ Method to **search an element**
 
