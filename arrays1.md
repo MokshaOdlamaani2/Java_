@@ -379,41 +379,6 @@ static int sum(int[] arr) {
 }
 ```
 
----
-
-## 8️⃣ Method to **find maximum**
-
-```java
-static int max(int[] arr) {
-    int max = arr[0];
-    for (int i = 1; i < arr.length; i++) {
-        if (arr[i] > max) {
-            max = arr[i];
-        }
-    }
-    return max;
-}
-```
-
----
-
-## 9️⃣ Method to **reverse an array**
-
-```java
-static void reverse(int[] arr) {
-    int start = 0;
-    int end = arr.length - 1;
-
-    while (start < end) {
-        int temp = arr[start];
-        arr[start] = arr[end];
-        arr[end] = temp;
-
-        start++;
-        end--;
-    }
-}
-```
 
 ---
 
