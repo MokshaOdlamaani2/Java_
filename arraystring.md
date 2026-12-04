@@ -200,3 +200,247 @@ Mohan
 Zara
 
 ```
+
+## Q6. Count vowels in each string of an array
+
+Question: Store multiple words in a String array and count the number of vowels in each word.
+
+Logic to remember:
+
+- Use a nested loop because we need to check every character of every string.
+- Outer loop → each string.
+- Inner loop → each character.
+- Use `charAt(j)` to access a character.
+- Use `indexOf()` to check whether it is a vowel.
+
+java
+
+```java
+public class Q6CountVowels {
+    public static void main(String[] args) {
+
+        String[] words = {"apple", "java", "education", "sky"};
+
+        for (int i = 0; i < words.length; i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < words[i].length(); j++) {
+
+                char ch = Character.toLowerCase(words[i].charAt(j));
+
+                if ("aeiou".indexOf(ch) != -1) {
+                    count++;
+                }
+            }
+
+            System.out.println(words[i] + " = " + count);
+        }
+    }
+}
+```
+
+Output:
+
+text
+
+```text
+apple = 2
+java = 2
+education = 5
+sky = 0
+```
+
+## Q7. Reverse every string in an array
+
+Question: Store strings in an array and print each string in reverse order.
+
+Logic to remember:
+
+- Outer loop → selects each string.
+- Inner loop → starts from the last character and moves backward.
+- Use `charAt(j)`.
+- Use `StringBuilder` to build the reversed string.
+
+java
+
+```java
+public class Q7ReverseStrings {
+    public static void main(String[] args) {
+
+        String[] words = {"java", "hello", "world"};
+
+        for (int i = 0; i < words.length; i++) {
+
+            StringBuilder reverse = new StringBuilder();
+
+            for (int j = words[i].length() - 1; j >= 0; j--) {
+                reverse.append(words[i].charAt(j));
+            }
+
+            System.out.println(reverse);
+        }
+    }
+}
+```
+
+Output:
+
+text
+
+```text
+avaj
+olleh
+dlrow
+```
+
+## Q8. Find strings that are palindromes
+
+Question: Find which strings in an array read the same forward and backward.
+
+Logic to remember:
+
+- Compare the first and last characters.
+- Move inward using two pointers.
+- If all matching pairs are equal, it is a palindrome.
+- Use `.equals()` to compare the original and reversed strings.
+
+java
+
+```java
+public class Q8PalindromeStrings {
+    public static void main(String[] args) {
+
+        String[] words = {"madam", "java", "level", "hello", "radar"};
+
+        for (int i = 0; i < words.length; i++) {
+
+            String reverse = "";
+
+            for (int j = words[i].length() - 1; j >= 0; j--) {
+                reverse = reverse + words[i].charAt(j);
+            }
+
+            if (words[i].equals(reverse)) {
+                System.out.println("Palindrome: " + words[i]);
+            }
+        }
+    }
+}
+```
+
+Output:
+
+text
+
+```text
+Palindrome: madam
+Palindrome: level
+Palindrome: radar
+```
+
+## Q9. Find the string with the highest number of characters
+
+Question: Find the string containing the maximum number of a given character in an array.
+
+Example: Find the word with the maximum number of `'a'` characters.
+
+Logic to remember:
+
+- Use an outer loop to select each string.
+- Use an inner loop to count occurrences of the target character.
+- Maintain `maxCount` and `result`.
+- Update them whenever a higher count is found.
+
+java
+
+```java
+public class Q9MaxCharacterCount {
+    public static void main(String[] args) {
+
+        String[] words = {"banana", "apple", "mango", "grapes"};
+
+        char target = 'a';
+
+        int maxCount = -1;
+        String result = "";
+
+        for (int i = 0; i < words.length; i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < words[i].length(); j++) {
+
+                if (words[i].charAt(j) == target) {
+                    count++;
+                }
+            }
+
+            if (count > maxCount) {
+                maxCount = count;
+                result = words[i];
+            }
+        }
+
+        System.out.println("String: " + result);
+        System.out.println("Occurrences: " + maxCount);
+    }
+}
+```
+
+Output:
+
+text
+
+```text
+String: banana
+Occurrences: 3
+```
+
+## Q10. Find common strings between two arrays
+
+Question: Find and print strings that are present in both arrays.
+
+Logic to remember:
+
+- Use two arrays.
+- Outer loop → first array.
+- Inner loop → second array.
+- Compare using `.equals()`.
+- Use `break` after finding a match to avoid printing the same first-array element multiple times.
+
+java
+
+```java
+public class Q10CommonStrings {
+    public static void main(String[] args) {
+
+        String[] arr1 = {"java", "python", "c", "html", "sql"};
+
+        String[] arr2 = {"python", "java", "javascript", "sql"};
+
+        for (int i = 0; i < arr1.length; i++) {
+
+            for (int j = 0; j < arr2.length; j++) {
+
+                if (arr1[i].equals(arr2[j])) {
+
+                    System.out.println(arr1[i]);
+
+                    break;
+                }
+            }
+        }
+    }
+}
+```
+
+Output:
+
+text
+
+```text
+java
+python
+sql
+```
