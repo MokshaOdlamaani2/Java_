@@ -1,6 +1,4 @@
-Here is your study guide formatted cleanly in Markdown so you can copy and paste it directly into a `.md` file:
 
-```markdown
 # Stack Applications and Java Stack / ArrayDeque
 
 ## 1. Introduction to Stack
