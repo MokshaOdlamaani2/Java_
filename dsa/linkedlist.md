@@ -218,6 +218,49 @@ text
 
 Logic: Skip the node that you want to delete.
 
+6. Understanding Tail
+A tail reference points to the last node of the linked list.
+
+
+text
+head                    tail
+ |                        |
+ v                        v
+[10] -> [20] -> [30] -> null
+head points to the first node.
+
+tail points to the last node.
+
+tail.next is always null.
+
+2. Create a Linked List Using Tail
+
+java
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Node head = new Node(10);
+        Node tail = head;
+
+        Node second = new Node(20);
+        tail.next = second;
+        tail = second;
+
+        Node third = new Node(30);
+        tail.next = third;
+        tail = third;
+    }
+}
 ## 7. Search for a Value
 
 Suppose we want to search for `30`.
