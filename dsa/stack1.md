@@ -1,54 +1,49 @@
-Stack Applications and Java Stack / ArrayDeque – Structured Notes
+Understood. You want clean Markdown (.md-style) study notes that you can copy directly into a .md file, with proper headings, bold keywords, tables, code blocks, algorithms, and outputs — without unnecessary visual elements.
 
-These notes cover all 5 Stack applications with definitions, simple logic, Java programs, examples, outputs, and time complexities.
+Stack Applications and Java Stack / ArrayDeque
 
-1. Introduction to Java Stack
+1. Introduction to Stack
 
-A Stack is a linear data structure that follows the LIFO principle.
+A Stack is a linear data structure that follows the LIFO (Last In, First Out) principle.
 
-LIFO = Last In, First Out
+This means the element inserted last will be removed first.
 
-The element inserted last will be removed first.
+Example: A pile of plates. The last plate placed on top is the first plate removed.
 
-Example: A pile of plates.
+Basic Stack Operations
 
-Linked List (Single, Doubly), Stack, Queue, Deque - VisuAlgo
-
-visualgo.net (https://visualgo.net/en/list?slide=3-13&utm_source=chatgpt.com)
-
-Basic Stack operations
-
-Operation | Meaning
-push() | Insert an element
-pop() | Remove the top element
-peek() | View the top element
-isEmpty() | Check whether Stack is empty
-size() | Return number of elements
+Operation | Description
+push() | Inserts an element into the Stack.
+pop() | Removes the top element.
+peek() | Returns the top element without removing it.
+isEmpty() | Checks whether the Stack is empty.
+size() | Returns the number of elements.
 
 2. Java Stack and ArrayDeque
 
-Java provides two ways to implement a Stack.
+Java provides two common ways to implement a Stack.
 
-A. Using Stack class
+A. Using Stack Class
+
+Import:
 
 java
 
 import java.util.Stack;
 
-public class Main {
-    public static void main(String[] args) {
+Example:
 
-        Stack<Integer> s = new Stack<>();
+java
 
-        s.push(10);
-        s.push(20);
-        s.push(30);
+Stack<Integer> s = new Stack<>();
 
-        System.out.println(s.pop());
-        System.out.println(s.peek());
-        System.out.println(s.isEmpty());
-    }
-}
+s.push(10);
+s.push(20);
+s.push(30);
+
+System.out.println(s.pop());
+System.out.println(s.peek());
+System.out.println(s.isEmpty());
 
 Output:
 
@@ -61,6 +56,8 @@ false
 B. Using ArrayDeque
 
 ArrayDeque is generally preferred for Stack operations in modern Java.
+
+Example:
 
 java
 
@@ -90,26 +87,26 @@ text
 20
 false
 
-Important methods
+Important Methods:
 
-Method | Purpose
-push(x) | Adds element at top
-pop() | Removes top element
-peek() | Returns top element
-isEmpty() | Checks empty Stack
-size() | Returns Stack size
+Method | Meaning
+push(x) | Adds an element.
+pop() | Removes the top element.
+peek() | Displays the top element.
+isEmpty() | Checks whether Stack is empty.
+size() | Returns the Stack size.
 
-Note: ArrayDeque does not allow null elements. Its pop() throws an exception if the Stack is empty.
+Note: ArrayDeque does not allow null elements. Calling pop() on an empty ArrayDeque throws an exception.
 
 3. Reverse a String Using Stack
 
 Definition
 
-We can reverse a String using Stack because Stack follows LIFO.
+We can reverse a String using Stack because Stack follows the LIFO principle.
 
 The last character inserted will be removed first.
 
-Example
+Example:
 
 text
 
@@ -120,14 +117,14 @@ Algorithm
 
 1. Create an empty Stack.
 2. Read each character of the String.
-3. Push each character into Stack.
-4. Pop all characters one by one.
+3. Push every character into the Stack.
+4. Pop characters one by one.
 5. Store the popped characters in a new String.
+6. Display the reversed String.
 
 Java Program
 
 java
-
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -156,19 +153,17 @@ public class Main {
     }
 }
 
-
 Output:
 
 text
 
 Reversed: OLLEH
 
-Time Complexity
+Time Complexity: O(n)
 
-- Time: O(n)
-- Space: O(n)
+Space Complexity: O(n)
 
-Remember: Push characters and pop them to get the reverse String.
+Remember: Push all characters and pop them to get the reversed String.
 
 4. Check Balanced Parentheses Using Stack
 
@@ -176,7 +171,7 @@ Definition
 
 Balanced parentheses means every opening bracket must have a matching closing bracket in the correct order.
 
-Examples
+Examples:
 
 Expression | Result
 (A+B) | Balanced
@@ -188,18 +183,17 @@ Algorithm
 
 1. Create an empty Stack.
 2. Read the expression character by character.
-3. If an opening bracket ( appears, push it.
+3. If an opening bracket ( appears, push it into the Stack.
 4. If a closing bracket ) appears:
-   - Check whether Stack is empty.
+   - Check whether the Stack is empty.
    - If empty, return false.
    - Otherwise, pop the opening bracket.
-5. At the end, check whether Stack is empty.
-6. If empty, parentheses are balanced.
+5. After checking all characters, check whether the Stack is empty.
+6. If empty, parentheses are balanced. Otherwise, they are not balanced.
 
 Java Program
 
 java
-
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -243,31 +237,33 @@ public class Main {
     }
 }
 
-
 Output:
 
 text
 
 Balanced
 
-Time Complexity
+Time Complexity: O(n)
 
-- Time: O(n)
-- Space: O(n)
+Space Complexity: O(n)
 
-Remember: Opening brackets are pushed, and closing brackets remove them.
+Remember:
 
-Note: This program checks only round parentheses. For all three types (), {}, and [], matching bracket types must also be checked.
+- Opening bracket → push()
+- Closing bracket → pop()
+- Stack empty at the end → Balanced.
+
+Note: This program checks only round parentheses (). To check (), {}, and [], we must also verify matching bracket types.
 
 5. Convert Decimal to Binary Using Stack
 
 Definition
 
-Decimal numbers use base 10, whereas binary numbers use base 2.
+A decimal number uses base 10, whereas a binary number uses base 2.
 
 We use Stack to store the remainders obtained when dividing a decimal number by 2.
 
-Example
+Example:
 
 text
 
@@ -278,15 +274,15 @@ Algorithm
 
 1. Create an empty Stack.
 2. Divide the decimal number by 2.
-3. Push the remainder into Stack.
+3. Push the remainder into the Stack.
 4. Update the number using integer division by 2.
 5. Repeat until the number becomes 0.
-6. Pop all elements from Stack.
+6. Pop all elements from the Stack.
 7. The popped elements give the binary number.
 
 Example: Convert 10 into Binary
 
-Number | Divide by 2 | Remainder
+Number | Division | Remainder
 10 | 10 / 2 | 0
 5 | 5 / 2 | 1
 2 | 2 / 2 | 0
@@ -304,12 +300,11 @@ text
 
 1, 0, 1, 0
 
-Answer = 1010
+Answer: 1010
 
 Java Program
 
 java
-
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -347,34 +342,32 @@ public class Main {
     }
 }
 
-
 Output:
 
 text
 
 Binary: 1010
 
-Time Complexity
+Time Complexity: O(log n)
 
-- Time: O(log n)
-- Space: O(log n)
+Space Complexity: O(log n)
 
-Remember: Divide by 2, push remainders, and pop to get binary.
+Remember: Divide by 2, push remainders, and pop to get the binary number.
 
 6. Evaluate a Postfix Expression Using Stack
 
 Definition
 
-A postfix expression is an expression in which the operator comes after the operands.
+A Postfix Expression is an expression in which the operator comes after the operands.
 
-Types of expressions
+Types of Expressions
 
-Type | Example
+Expression Type | Example
 Infix | 5 + 3
 Prefix | + 5 3
 Postfix | 5 3 +
 
-Example
+Example:
 
 text
 
@@ -385,20 +378,19 @@ Algorithm
 
 1. Create an empty Stack.
 2. Read the expression from left to right.
-3. If the character is a number, push it.
+3. If the character is a number, push it into the Stack.
 4. If the character is an operator:
    - Pop the second operand into b.
    - Pop the first operand into a.
    - Perform the operation a operator b.
-   - Push the result into Stack.
+   - Push the result into the Stack.
 5. At the end, the Stack contains the final answer.
 
 Java Program
 
-This beginner version supports single-digit non-negative operands and +, -, *, /.
+This beginner-friendly program supports single-digit non-negative numbers and four basic operators: +, -, *, /.
 
 java
-
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -473,7 +465,6 @@ public class Main {
     }
 }
 
-
 Output:
 
 text
@@ -482,7 +473,7 @@ Answer: 8
 
 Another Example
 
-Expression:
+Postfix Expression:
 
 text
 
@@ -495,9 +486,9 @@ Step | Operation | Stack
 4 | Push 5 | 6, 5
 5 | 6 + 5 | 11
 
-Final Answer = 11
+Final Answer: 11
 
-Important code
+Important Code
 
 java
 
@@ -506,25 +497,21 @@ int a = s.pop();
 
 int result = a - b;
 
-Always pop b first and a second. Operand order is important for subtraction and division.
+Important: Always pop b first and a second. Operand order matters for subtraction and division.
 
-Time Complexity
+Time Complexity: O(n)
 
-- Time: O(n)
-- Space: O(n)
+Space Complexity: O(n)
 
 7. Implement a Queue Using Two Stacks
 
 Definition
 
-A Queue follows FIFO, whereas a Stack follows LIFO.
+A Queue is a linear data structure that follows the FIFO (First In, First Out) principle.
 
-- Stack: Last In, First Out.
-- Queue: First In, First Out.
+A Stack follows LIFO, but a Queue follows FIFO.
 
-We can implement a Queue using two Stacks.
-
-Example
+Example:
 
 text
 
@@ -534,22 +521,20 @@ Queue:
 
 Dequeue = 10
 
-Two Stacks
+Two Stacks Used
 
-- s1: Used for inserting elements.
-- s2: Used for removing elements.
+We use two Stacks:
 
-Queue Using Two Stacks Leetcode - Hướng dẫn chi tiết và phân tích chuyên sâu
-
-xaydungso.vn (https://xaydungso.vn/blog5/queue-using-two-stacks-leetcode-vi-cb.html?utm_source=chatgpt.com)
+- s1 – Used for inserting elements.
+- s2 – Used for removing elements.
 
 Algorithm
 
-Enqueue operation:
+Enqueue Operation:
 
-1. Push the element into Stack 1.
+1. Push the new element into Stack 1.
 
-Dequeue operation:
+Dequeue Operation:
 
 1. Check whether both Stacks are empty.
 2. If both are empty, Queue is empty.
@@ -561,7 +546,6 @@ Java Program
 
 java
 
-
 import java.util.ArrayDeque;
 import java.util.Deque;
 
@@ -570,13 +554,13 @@ class MyQueue {
     Deque<Integer> s1 = new ArrayDeque<>();
     Deque<Integer> s2 = new ArrayDeque<>();
 
-    // Insert element
+    // Enqueue operation
     void enqueue(int value) {
 
         s1.push(value);
     }
 
-    // Remove element
+    // Dequeue operation
     int dequeue() {
 
         if (s1.isEmpty() && s2.isEmpty()) {
@@ -594,7 +578,7 @@ class MyQueue {
         return s2.pop();
     }
 
-    // View front element
+    // Peek operation
     int peek() {
 
         if (s1.isEmpty() && s2.isEmpty()) {
@@ -631,7 +615,6 @@ public class Main {
     }
 }
 
-
 Output:
 
 text
@@ -642,36 +625,19 @@ Removed: 20
 
 Time Complexity
 
-Operation | Complexity
+Operation | Time Complexity
 Enqueue | O(1)
-Dequeue | Amortized O(1), worst-case O(n)
-Peek | Amortized O(1), worst-case O(n)
+Dequeue | Amortized O(1)
+Peek | Amortized O(1)
 
 Remember: Two Stacks together behave like a Queue because transferring elements reverses their order.
 
-8. Important Time Complexities – Quick Revision
+8. Time Complexity – Quick Revision
 
-Stack Application | Time | Space
+Application | Time Complexity | Space Complexity
 Reverse String | O(n) | O(n)
 Balanced Parentheses | O(n) | O(n)
 Decimal to Binary | O(log n) | O(log n)
 Postfix Evaluation | O(n) | O(n)
 Queue Enqueue | O(1) | O(1)
-Queue Dequeue | Amortized O(1) | O(n) total
-
-Here, n represents the input size (or number of elements).
-
-9. Important Points for Exams
-
-1. Stack follows LIFO.
-2. Queue follows FIFO.
-3. push() inserts an element.
-4. pop() removes the top element.
-5. peek() displays the top element without removing it.
-6. Stack is used in String reversal.
-7. Stack is used in balanced parentheses checking.
-8. Stack is used in decimal-to-binary conversion.
-9. Stack is used in postfix expression evaluation.
-10. Two Stacks can be used to implement a Queue.
-11. ArrayDeque is generally preferred over the legacy Stack class for new Java code.
-12. Postfix evaluation requires careful operand ordering.
+Queue Dequeue | Amortized O(1) | O(n)
