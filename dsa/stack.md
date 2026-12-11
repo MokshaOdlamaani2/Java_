@@ -229,6 +229,110 @@ Meaning:
 - `s.display()` – Displays elements.
 - `s.peek()` – Displays top element.
 - `s.pop()` – Removes top element.
+  ## stack using array
+
+  
+class Stack {
+
+    int arr[];
+    int top;
+    int size;
+
+    // Constructor
+    Stack(int size) {
+        this.size = size;
+        arr = new int[size];
+        top = -1;
+    }
+
+    // Push operation
+    void push(int value) {
+        if (top == size - 1) {
+            System.out.println("Stack Overflow!");
+        } else {
+            arr[++top] = value;
+            System.out.println(value + " pushed");
+        }
+    }
+
+    // Pop operation
+    void pop() {
+        if (top == -1) {
+            System.out.println("Stack Underflow!");
+        } else {
+            System.out.println(arr[top] + " popped");
+            top--;
+        }
+    }
+
+    // Peek operation
+    void peek() {
+        if (top == -1) {
+            System.out.println("Stack is Empty");
+        } else {
+            System.out.println("Top element: " + arr[top]);
+        }
+    }
+
+    // Check empty
+    boolean isEmpty() {
+        return top == -1;
+    }
+
+    // Display operation
+    void display() {
+        if (isEmpty()) {
+            System.out.println("Stack is Empty");
+        } else {
+            System.out.println("Stack elements:");
+
+            for (int i = top; i >= 0; i--) {
+                System.out.println(arr[i]);
+            }
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Stack s = new Stack(5);
+
+        // Push five elements
+        s.push(10);
+        s.push(20);
+        s.push(30);
+        s.push(40);
+        s.push(50);
+
+        // Display stack
+        s.display();
+
+        // Pop two elements
+        s.pop();
+        s.pop();
+
+        // Display top without removing
+        s.peek();
+
+        // Display remaining elements
+        s.display();
+
+        // Check empty
+        System.out.println("Is Empty: " + s.isEmpty());
+
+        // Test overflow
+        s.push(60);
+        s.push(70);
+        s.push(80);
+
+        // Test underflow
+        s.pop();
+        s.pop();
+        s.pop();
+        s.pop();
+    }
+}
 
 ## 3. Important words to remember
 
