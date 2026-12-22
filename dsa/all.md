@@ -1,5 +1,4 @@
-```markdown
-# Data Structures in Java (Copy-Paste Notes)
+
 
 ## 1. Linked List in Java
 
